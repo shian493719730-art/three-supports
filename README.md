@@ -1,25 +1,67 @@
 # Three Supports
 
-[中文说明](README.zh-CN.md) · [Protocol](PROTOCOL.md) · [Reproduce a result](CONTRIBUTING.md) · [Use and provenance](NOTICE.md)
+[中文答题](README.zh-CN.md) · [Reproduce the experiment](CONTRIBUTING.md) · [Protocol](PROTOCOL.md) · [Use and provenance](NOTICE.md)
 
-**Research preview 0.1.0** · Synthetic data · One control decision · Offline MuJoCo replay
+**Research preview 0.1.0** · Synthetic observations · Offline MuJoCo replay
 
-Three spring-loaded actuators hold a plate. Their local sensors say the plate has sunk. A gauge at the centre disagrees. All three springs may also have softened. **How much should each actuator move if the controller cannot tell which reading to trust?**
+## Pick a move
 
-This experiment holds the mechanical state fixed, changes which measurement is biased and in which direction, then scores one correction. It lets you count the failures a rule fixes **and the successes it breaks**. The controller receives only observations and setpoints. All reference outcomes are visible.
+Three spring-loaded supports hold a plate. You have **one correction** left. Each support point must finish within **0.15 mm of 5.00 mm**. The plate also has to stay level within 0.8° and keep contact.
+
+The supports report the same heights in both cases. Only the centre gauge reading changes. Which move would you choose each time? You can play without installing anything.
+
+| Height (mm) | Case 1 | Case 2 |
+|---|---:|---:|
+| Support 1 | 4.7365 | 4.7365 |
+| Support 2 | 4.8489 | 4.8489 |
+| Support 3 | 4.6527 | 4.6527 |
+| Centre gauge | **4.98** | **4.48** |
+
+The three supports average **4.746 mm**. Both moves try to level the plate.
+
+- **A · Wait for agreement.** Add a shared lift only if the average and the gauge are both below 4.85 mm. Use the smaller of the two requested lifts.
+- **B · Split the difference.** Estimate the height halfway between the average and the gauge. Use that estimate to lift towards 5.00 mm.
+
+These descriptions cover the two cases shown. Each actuator can move at most 0.4 mm.
+
+<details>
+<summary>Reveal both outcomes and the reason they differ</summary>
+
+**B passes Case 1. A passes Case 2.** The table shows the largest absolute height error across the three support points. The limit is 0.15 mm.
+
+| Rule | Case 1 (mm) | Case 2 (mm) |
+|---|---:|---:|
+| A · relative | 0.278637 fail | 0.027353 pass |
+| B · symmetric | 0.141653 pass | 0.159943 fail |
+
+In Case 1 the gauge looks close enough to the target. A levels the plate without adding a shared lift. B requests about 0.137 mm of shared lift and passes.
+
+In Case 2 both readings indicate that the plate is low. A requests about 0.254 mm of shared lift. B requests about 0.387 mm before the individual corrections are limited. One actuator hits its 0.4 mm cap and the final error exceeds tolerance. This comparison alone cannot isolate the effect of the cap.
+
+The physical state was identical. We changed the gauge bias from +0.25 to −0.25 mm. The controller cannot see these labels. We picked this example because the winning rule reverses. That happened in 5 of the 96 softer-spring states at each integration step size.
+
+[Check these numbers with Python](CONTRIBUTING.md#check-the-opening-puzzle). The full policies also account for tilt, earlier motion and actuator limits.
+
+</details>
+
+**[Share your choices and one reason](https://github.com/shian493719730-art/three-supports/issues/new?template=observation.md)** · [Report a replay result](https://github.com/shian493719730-art/three-supports/issues/new?template=replication.md)
+
+What might change your answer if all three local sensors shared the same bias? One sentence is enough. English and Chinese are both welcome.
 
 ## What changed in our runs
 
-Each cell counts passes out of 384 paired interventions at one integration step size. Both 0.25 ms and 0.125 ms produced these counts. Every row includes a sensor bias.
+Each entry counts passes out of 384 paired interventions. The two integration step sizes, 0.25 ms and 0.125 ms, gave the same counts. Every condition includes a sensor bias.
 
-| Mechanical condition | Local heights `body` | Centre on conflict `fuse` | Separate tilt `relative` | Conditional midpoint `symmetric` |
-|---|---:|---:|---:|---:|
-| No additional spring change | 193 | 193 | 384 | 384 |
-| All three springs soften by 20% | 175 | 175 | 168 | 176 |
+| Rule | No new wear | Softer springs |
+|---|---:|---:|
+| Local heights · body | 193 | 175 |
+| Centre on conflict · fuse | 193 | 175 |
+| A · relative | 384 | 168 |
+| B · symmetric | 384 | 176 |
 
-With softer springs, moving from `relative` to `symmetric` recovered **70** cases and lost **62** per step size. The net gain of eight hides where the two rules fail. The midpoint rule beat each one-sided rule by just one case. [Inspect two opposite outcomes](CONTRIBUTING.md).
+With all three springs 20% softer, switching from A to B recovered **70** cases and lost **62** per step size. The net gain of eight hides the trade-off. B beat each one-sided rule by just one case.
 
-There are 48 simulated assemblies with two starting conditions each. Repeated interventions and numerical step sizes are correlated. These development results establish neither generalisation to new assemblies nor performance on hardware.
+We used 48 simulated assemblies with two starting conditions each. The paired cases and step sizes are correlated. All reference outcomes are visible. Generalisation to new assemblies and performance on hardware remain untested.
 
 ## Check the archive with Python alone
 

@@ -1,19 +1,49 @@
-# Reproducing Three Supports
+# Two ways to help
 
-The first question is whether another machine produces the same outcomes. A report of a mismatch is as useful as a match. Please start with the unchanged files. See [use and provenance](NOTICE.md).
+**One sentence.** Try [the two cases](README.md#pick-a-move) or [中文题目](README.zh-CN.md). [Share a choice or counterexample](https://github.com/shian493719730-art/three-supports/issues/new?template=observation.md). Which reading would make you change your mind? No download is needed.
 
-## A short replication report
+**One independent check.** Use the [replay instructions](README.md#replay-the-physics) on an unchanged copy. [Report a match, mismatch or installation problem](https://github.com/shian493719730-art/three-supports/issues/new?template=replication.md). Partial results help too.
 
-Use the [README](README.md) to run the standard-library checks. With MuJoCo installed, run the smoke test before the full simulation. If you want to share a result, open a GitHub issue with the following information.
+Issues are public. Only post observations and analysis. Please omit credentials, personal details and machine paths. We do not accept executable submissions in this preview. See [use and provenance](NOTICE.md).
 
-- Commit or archive version, OS family, CPU architecture, Python, NumPy and MuJoCo versions.
-- The command you ran and the first stage that failed, if any.
-- The four pass counts for each mechanical condition at both step sizes. Include recoveries and losses of `symmetric` against `relative`.
-- For a mismatch, the first case, bias direction, policy and differing value. Remove local paths, account names, credentials and unrelated log lines.
+## Check the opening puzzle
 
-There is no upload of test results. Please keep reports to observations and analysis. The project is not accepting executable submissions in this preview.
+Run this in the project directory with Python 3.9 or later. It reads the archived outcomes, checks both controller commands and counts the states where the two rules exchange wins as the gauge bias changes sign. It runs no physics.
 
-## Two opposite outcomes
+```sh
+python3 -B - <<'PY'
+from run import load, observe
+from policy import average, choose, level
+
+records, sensors = load("expected"), load("sensors")
+for scale in ("1", "2"):
+    keys = [k for k in records if k.endswith("/" + scale + "/three")]
+    flips = 0
+    for key in keys:
+        signs = []
+        for fault in ("guide+", "guide-"):
+            obs = observe(sensors[key], fault)
+            row = records[key][fault]
+            for rule in ("relative", "symmetric"):
+                delta = choose(obs, rule)
+                assert max(abs(a-b) for a,b in zip(delta, row[rule]["delta"])) <= 1e-9
+            signs.append(int(row["symmetric"]["ok"]) - int(row["relative"]["ok"]))
+            if key == "d-13-stiffness/2/three":
+                print(fault, "local", level(obs), "gauge", round(average(obs.z), 4))
+                for rule in ("relative", "symmetric"):
+                    print(rule, round(row[rule]["error"], 6), row[rule]["ok"])
+        flips += signs[0] * signs[1] == -1
+    print(0.25 / int(scale), "ms", flips, "reversals in", len(keys), "states")
+PY
+```
+
+Expect five reversals out of 96 states at each step size. The two rates test numerical sensitivity on the same assemblies. The opening example uses 0.125 ms. The printed labels describe the intervention for readers. They are never passed to the decision rule.
+
+## Report a replication
+
+Use the commands in the [README](README.md). An archive audit recomputes actions against stored outcomes. Only `simulate` runs the physics. A successful smoke test checks 128 actions. If you ran the full replay, include the pass counts for each condition at both step sizes, with recoveries and losses against `relative`. If something went wrong, give the first failing command or case and the differing value. [Open a report](https://github.com/shian493719730-art/three-supports/issues/new?template=replication.md).
+
+## Two more examples
 
 At the 0.125 ms step, check the maximum absolute height error in these two archived trials. The limit is 0.15 mm.
 

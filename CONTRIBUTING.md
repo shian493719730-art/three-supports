@@ -1,10 +1,27 @@
-# Two ways to help
+# Ways to help
 
 **One sentence.** Try [the two cases](README.md#pick-a-move) or [中文题目](README.zh-CN.md). [Share a choice or counterexample](https://github.com/shian493719730-art/three-supports/issues/new?template=observation.md). Which reading would make you change your mind? No download is needed.
 
 **One independent check.** Use the [replay instructions](README.md#replay-the-physics) on an unchanged copy. [Report a match, mismatch or installation problem](https://github.com/shian493719730-art/three-supports/issues/new?template=replication.md). Partial results help too.
 
 Issues are public. Only post observations and analysis. Please omit credentials, personal details and machine paths. We do not accept executable submissions in this preview. See [use and provenance](NOTICE.md).
+
+## Test a motion rule
+
+Open `memory.html` from the unzipped download. Try changing **one** setting and look at a lost case. Try to predict what will change before switching from a one-sample to a two-sample pulse. [Describe a rule or mismatch](https://github.com/shian493719730-art/three-supports/issues/new?template=memory.md) with the condition, rule, pulse, step size and example ID. A proposal can use the [available observations](PROTOCOL.md), including tilt. The fault, case name and outcomes are hidden from a controller.
+
+To reproduce the numbers without a browser or MuJoCo, run in the project directory with Python 3.9 or later.
+
+```sh
+python3 -B memory.py --check
+python3 -B memory.py
+python3 -B paired_bias.py
+python3 -B -m unittest test_replay test_memory
+```
+
+The first command rebuilds the embedded records in memory and checks them against the file. The second prints 84 scores. Add `--json` for counts by rule and assembly coverage. The third checks whether a strict win turns into a strict loss when only the mechanics change in the paired design. [Expected results and limits](MEMORY.md). These commands rescore known actions. To run the original dynamics, see [physics replay](README.md#replay-the-physics).
+
+解压后打开 `memory.html`，选一个没有通过的例子。先预测干扰从一帧改为两帧会发生什么，再动手试。上面四条命令依次核对内嵌记录、重算 84 组结果、固定偏差做配对检查、运行测试。欢迎用中文[描述观察或反例](https://github.com/shian493719730-art/three-supports/issues/new?template=memory.md)，请只写公开数据和想法，勿贴私有路径或凭据。
 
 ## Check the opening puzzle
 

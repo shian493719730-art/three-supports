@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Three Supports, cite the software and record the commit and integration step."
+type: software
+title: "Three Supports"
+authors:
+  - name: "shian493719730-art"
+    website: "https://github.com/shian493719730-art"
+version: "0.1.1"
+repository-code: "https://github.com/shian493719730-art/three-supports"
+keywords:
+  - embodied cognition
+  - robotics
+  - sensor fusion
+  - fault detection
+  - MuJoCo
+  - reproducibility

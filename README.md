@@ -2,7 +2,19 @@
 
 [中文答题](README.zh-CN.md) · [Reproduce the experiment](CONTRIBUTING.md) · [Protocol](PROTOCOL.md) · [Use and provenance](NOTICE.md)
 
-**Research preview 0.1.0** · Synthetic observations · Offline MuJoCo replay
+**Research preview 0.1.1** · Synthetic observations · Offline MuJoCo replay
+
+## When should a robot trust a change in its own body?
+
+Three springs support a plate. A motion sensor jumps for 5 ms. It could be a bad reading. It could also be the only useful trace of a spring giving way. The robot has one move left.
+
+**[Download the experiment](https://github.com/shian493719730-art/three-supports/archive/refs/heads/main.zip)** · Unzip and open `memory.html` in a browser. It works offline in English and Chinese. No Python required. Or [choose a move below](#pick-a-move) without downloading anything.
+
+![One versus two consecutive readings. With a single pulse, passes rise from 50.57% to 100% without new wear and fall from 86.85% to 75.29% with softer springs.](memory.svg)
+
+Requiring two consecutive readings recovered **18,980** decisions without new wear. With softer springs it recovered **2** and lost **4,442**. Each group reuses 48 simulated assemblies across 38,400 scoring combinations.
+
+**What the totals hide.** The gains occurred under negative final sensor bias and the losses under positive bias. When we matched the assembly, starting condition, pulse and bias, **zero** pairs flipped from a strict win to a strict loss across the two mechanical conditions. [Explore the evidence](MEMORY.md) · [Propose a test](https://github.com/shian493719730-art/three-supports/issues/new?template=memory.md)
 
 ## Pick a move
 

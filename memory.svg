@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" width="960" height="284" role="img" aria-labelledby="title desc">
+  <title id="title">Requiring a second reading helps one group but hurts the other</title>
+  <desc id="desc">Pass rates for a one-sample pulse in 48 simulated assemblies. No new wear, 50.57 to 100 percent. Softer springs, 86.85 to 75.29 percent. Each bar uses a scale from 0 to 100 percent.</desc>
+  <rect width="960" height="284" rx="16" fill="#0b353b"/>
+  <g font-family="Arial, sans-serif" fill="#fcfff6">
+    <g transform="translate(36 23)" fill="none" stroke="#def897" stroke-width="2.5">
+      <path d="M0 10h11l6-9 7 18 6-9h12" stroke-linejoin="round"/>
+    </g>
+    <text x="95" y="40" font-size="17" font-weight="bold" letter-spacing="1.4">MOTION MEMORY</text>
+    <text x="926" y="40" text-anchor="end" fill="#d3e8e3" font-size="17">Single pulse  ·  ±20 µm   /   0.125 ms step</text>
+    <path d="M32 62H928M480 82V254" stroke="#417073"/>
+    <g font-size="23" font-weight="bold">
+      <text x="36" y="106">No new wear</text>
+      <text x="514" y="106">Springs 20% softer</text>
+    </g>
+    <g font-size="18" fill="#cee1df">
+      <text x="36" y="153">1 sample</text><text x="514" y="153">1 sample</text>
+      <text x="36" y="193">2 in a row</text><text x="514" y="193">2 in a row</text>
+    </g>
+    <g stroke-width="14">
+      <path d="M144 146h211M144 186h211M622 146h211M622 186h211" stroke="#385c61"/>
+      <path d="M144 146h106.709M622 146h183.261" stroke="#c4d9d6"/>
+      <path d="M144 186h211" stroke="#def897"/>
+      <path d="M622 186h158.865" stroke="#ffad79"/>
+    </g>
+    <g text-anchor="end" font-size="19" font-weight="bold">
+      <text x="450" y="153">50.57%</text><text x="926" y="153">86.85%</text>
+      <text x="450" y="193" fill="#def897">100.00%</text><text x="926" y="193" fill="#ffad79">75.29%</text>
+    </g>
+    <text x="36" y="246" font-size="20" fill="#def897">18,980 recovered  ·  0 lost</text>
+    <text x="514" y="246" font-size="20" fill="#ffad79">2 recovered  ·  4,442 lost</text>
+  </g>
+</svg>

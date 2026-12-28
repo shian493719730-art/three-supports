@@ -35,7 +35,7 @@ Find `d-04-stiffness/1/base` with bias `guide+` in [position.tsv](position.tsv).
 
 ## How often does the answer change?
 
-Each row uses 384 matched left/right pairs from 48 simulated assemblies, with two initial conditions and four sensor biases. We ran both time steps separately. Counts matched across step sizes. Multiple biases can generate the same command. We ran 9,692 distinct loaded simulations for the two sides across both step sizes. The extra two moves were an exploratory follow-up to the four-move result.
+Each row uses 384 matched left/right pairs from 48 simulated assemblies, with two initial conditions and four sensor biases. We ran both time steps separately. Counts matched across step sizes. Multiple biases can generate the same command. The original command table required 9,692 integrations across both load sides and step sizes. [Check the count for your interpreter](#counting-replays). The extra two moves were an exploratory follow-up to the four-move result.
 
 | Mechanical condition | Pairs where no move passes both but each side has a solution, four moves | Same test, six moves | Pairs that gained a shared solution |
 |---|---:|---:|---:|
@@ -63,6 +63,17 @@ The **blind bound** lets an evaluator choose the best shared move with hindsight
 The last three columns count actual passes out of 768 per step size. The cue is supplied explicitly before dispatch. Following it selects L for a left push and R for a right push. We did not train a detector or simulate a communication channel.
 
 Following the cue recovered 136 passes and lost none against C without new wear. With softer springs it recovered 53 and lost one. The loss is `d-05-stiffness/1/three`, bias `guide-`, right push. The error was 0.150064 mm, just beyond the threshold. At the finer step it was 0.150030 mm. We retain the failure in both counts. The margin is too small for a confident hardware prediction.
+
+## Counting replays
+
+Run `python3 -B -S count_replays.py` in the unpacked directory. It reads the saved sensor observations, generates all commands and counts the distinct triples at each checkpoint. It does not call the physics engine. The two load sides have separate caches.
+
+| Experiment | Comparisons | Expected integrations on CPython 3.9.6 | Expected integrations on CPython 3.12.16 |
+|---|---:|---:|---:|
+| Original four policies | 6,144 | 2,920 | 2,624 |
+| Six moves, two load sides | 18,432 | 9,692 | 9,248 |
+
+The cache uses exact tuple equality. [Python 3.12 changed how `sum` adds floats](https://docs.python.org/3.12/library/functions.html#sum). A tiny change in a calculated mean can make two commands identical or distinct. Replacing only the mean calculation with sequential addition on 3.12.16 recovered the 3.9.6 counts in our check. Both columns describe the same comparison grid. A lower integration count alone says nothing about controller quality. Report the interpreter version and compare the pass sets with `--replay`. The simulation dependencies were tested with 3.12, not installed for this 3.9 count.
 
 ## Reproduce it
 
@@ -108,6 +119,8 @@ We tried the second command **after** looking at a pair with no shared solution 
 **Can one constant command resolve more split pairs?** In the sweep, `shared` counts all pairs your move passes on both sides. `resolved` counts only pairs that previously had two nonempty, disjoint pass sets. Report both wear conditions, including losses. [Share a check or counterexample](CONTRIBUTING.md#test-one-bit).
 
 ## 中文解读
+
+**回放次数为什么不同？** 用 `python3 -B -S count_replays.py` 可只读传感记录，核对本机预计需要积分几次。原始四策略共比较 6,144 次，左右加载的六个动作共比较 18,432 次。同一起点、同一加载位置，三轴指令逐项完全相等时才共用一次积分。Python 3.12 改动了浮点求和方式，均值的末位差异可能改变共用次数。本机用 CPython 3.9.6 计算指令，预计分别积分 2,920 和 9,692 次。用 3.12.16 则是 2,624 和 9,248 次。核对成败仍要看完整回放，不能把少算几次当成控制能力提高。
 
 机器人只能再调一次高度。夹具即将以同样的力向下压板，压在左边还是右边，事先的传感记录完全相同。能否找到一个动作，两边都过关？
 

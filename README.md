@@ -2,7 +2,7 @@
 
 [中文答题](README.zh-CN.md) · [Reproduce the experiment](CONTRIBUTING.md) · [Protocol](PROTOCOL.md) · [Use and provenance](NOTICE.md)
 
-**Research preview 0.1.3** · Synthetic observations · Offline MuJoCo replay
+**Research preview 0.1.4** · Synthetic observations · Offline MuJoCo replay
 
 ## When should a robot trust a change in its own body?
 
@@ -101,7 +101,7 @@ python -B run.py simulate --smoke
 python -B run.py simulate
 ```
 
-Smoke mode compares 128 actions. The full run starts at the saved 1.02 s state, simulates to 2.12 s and compares pass/fail, height error, peak tilt and drive travel. The earlier motion and sensor samples are fixed. Identical actions from the same checkpoint share a rollout. Our clean run required 2,624 integrations for the 6,144 comparisons. The [protocol](PROTOCOL.md) gives the tolerances.
+Smoke mode compares 128 actions. The full run starts at the saved 1.02 s state, simulates to 2.12 s and compares pass/fail, height error, peak tilt and drive travel. The earlier motion and sensor samples are fixed. Identical actions from the same checkpoint share a rollout. Our CPython 3.12 run required 2,624 integrations for the 6,144 comparisons. To check your expected count without installing MuJoCo, run `python3 -B -S count_replays.py`. [Why the count can vary](POSITION.md#counting-replays). The [protocol](PROTOCOL.md) gives the tolerances.
 
 ## What is still open
 

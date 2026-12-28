@@ -1,6 +1,6 @@
 # Use and provenance
 
-Three Supports 0.1.1 is a public research preview for inspection and replication. There is no general open-source licence for the code, synthetic records or simulator descriptions in this preview. No additional rights for commercial use or redistribution are granted here. GitHub's platform terms still apply.
+Three Supports 0.1.2 is a public research preview for inspection and replication. There is no general open-source licence for the code, synthetic records or simulator descriptions in this preview. No additional rights for commercial use or redistribution are granted here. GitHub's platform terms still apply.
 
 ## What is included
 

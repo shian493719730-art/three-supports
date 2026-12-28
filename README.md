@@ -2,7 +2,7 @@
 
 [中文答题](README.zh-CN.md) · [Reproduce the experiment](CONTRIBUTING.md) · [Protocol](PROTOCOL.md) · [Use and provenance](NOTICE.md)
 
-**Research preview 0.1.1** · Synthetic observations · Offline MuJoCo replay
+**Research preview 0.1.2** · Synthetic observations · Offline MuJoCo replay
 
 ## When should a robot trust a change in its own body?
 
@@ -15,6 +15,8 @@ Three springs support a plate. A motion sensor jumps for 5 ms. It could be a bad
 Requiring two consecutive readings recovered **18,980** decisions without new wear. With softer springs it recovered **2** and lost **4,442**. Each group reuses 48 simulated assemblies across 38,400 scoring combinations.
 
 **What the totals hide.** The gains occurred under negative final sensor bias and the losses under positive bias. When we matched the assembly, starting condition, pulse and bias, **zero** pairs flipped from a strict win to a strict loss across the two mechanical conditions. [Explore the evidence](MEMORY.md) · [Propose a test](https://github.com/shian493719730-art/three-supports/issues/new?template=memory.md)
+
+**[Try the order puzzle](ORDER.md)** · Only two readings cross the threshold. Reverse the middle window and the robot still passes. Shuffle the same readings and it passes in just 4% of orders. Can you work out why?
 
 ## Pick a move
 

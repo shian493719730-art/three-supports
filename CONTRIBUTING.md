@@ -23,6 +23,19 @@ The first command rebuilds the embedded records in memory and checks them agains
 
 解压后打开 `memory.html`，选一个没有通过的例子。先预测干扰从一帧改为两帧会发生什么，再动手试。上面四条命令依次核对内嵌记录、重算 84 组结果、固定偏差做配对检查、运行测试。欢迎用中文[描述观察或反例](https://github.com/shian493719730-art/three-supports/issues/new?template=memory.md)，请只写公开数据和想法，勿贴私有路径或凭据。
 
+## Test the role of order
+
+The [order puzzle](ORDER.md) takes two readings from the public trace. Before running any code, predict the result of reversing the middle window. Then try a boundary case where the first sample of the fixed tail is also above threshold. Explain the change using [the existing observation form](https://github.com/shian493719730-art/three-supports/issues/new?template=memory.md). Please specify which samples you reordered.
+
+```sh
+python3 -B order.py
+python3 -B -m unittest test_order test_memory test_replay
+```
+
+The score table separates rule changes from gains and losses. Run `python3 -B order.py --json` for integer numerators and denominators of the expected counts.
+
+[顺序题](ORDER.md#中文解读)可直接手算。用上面两条命令可以复核全表和测试。若你找到了倒放后改变成败的情况，请写明中段末帧和固定末窗首帧的读数，以及哪些帧被调换了。
+
 ## Check the opening puzzle
 
 Run this in the project directory with Python 3.9 or later. It reads the archived outcomes, checks both controller commands and counts the states where the two rules exchange wins as the gauge bias changes sign. It runs no physics.

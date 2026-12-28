@@ -2,7 +2,7 @@
 
 [中文答题](README.zh-CN.md) · [Reproduce the experiment](CONTRIBUTING.md) · [Protocol](PROTOCOL.md) · [Use and provenance](NOTICE.md)
 
-**Research preview 0.1.4** · Synthetic observations · Offline MuJoCo replay
+**Research preview 0.1.5** · Synthetic observations · Offline MuJoCo replay
 
 ## When should a robot trust a change in its own body?
 
@@ -89,6 +89,8 @@ python3 -B intervals.py
 python3 -B -m unittest test_replay
 ```
 
+**Can two runs agree and both be wrong?** A shared height offset survives a rotation check. Run `python3 -B -S -m unittest -v test_height` for the absolute and rotation checks. The ray test skips without the physics packages. [What the checks measure](PROTOCOL.md#height-calibration).
+
 ## Replay the physics
 
 We tested a fresh CPython 3.12 environment on macOS arm64. Installation needs access to the packages. Replay runs offline and requires no display. On macOS keep `/usr/sbin` on the executable search path.
@@ -97,6 +99,7 @@ We tested a fresh CPython 3.12 environment on macOS arm64. Installation needs ac
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+python -B -m unittest -v test_height
 python -B run.py simulate --smoke
 python -B run.py simulate
 ```

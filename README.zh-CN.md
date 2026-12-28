@@ -2,7 +2,7 @@
 
 [English](README.md) · [复核方法](CONTRIBUTING.md) · [实验协议](PROTOCOL.md) · [使用说明](NOTICE.md)
 
-**研究预览 0.1.4**　合成观测 · MuJoCo 离线回放
+**研究预览 0.1.5**　合成观测 · MuJoCo 离线回放
 
 ## 机器人什么时候该相信自己的身体发生了变化？
 
@@ -89,6 +89,8 @@ python3 -B intervals.py
 python3 -B -m unittest test_replay
 ```
 
+**两次回放一致，也可能一起算错吗？** 两次都多扣 5 毫米，旋转对照仍会一致。运行 `python3 -B -S -m unittest -v test_height`，先核对绝对高度和旋转关系。未加载物理依赖时会跳过射线检查。[查看测量原理](PROTOCOL.md#height-calibration)。
+
 ## 用物理引擎重新执行动作
 
 以下命令已在 macOS arm64 的全新 CPython 3.12 环境验证。安装依赖时需要能访问软件源。装好后可断网运行，无需图形界面。macOS 的可执行文件搜索路径里需保留 `/usr/sbin`。
@@ -97,6 +99,7 @@ python3 -B -m unittest test_replay
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+python -B -m unittest -v test_height
 python -B run.py simulate --smoke
 python -B run.py simulate
 ```

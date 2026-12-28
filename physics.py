@@ -2,6 +2,7 @@
 import math
 import numpy as np
 import mujoco as mj
+from plate_height import height_errors
 from policy import XY, validate
 
 RAMP = np.sin(np.arange(1, 801) / 800 * np.pi / 2)**2
@@ -65,8 +66,7 @@ class Rig:
             raise RuntimeError('invalid integration')
         peak = max(c['peak'], math.degrees(math.acos(float(np.clip(low, -1., 1.)))))
         z = d.body('plate').xpos[2]
-        error = max(abs(1000*(z - (.005 + (normal[2]*x + normal[5]*y)/1000) / normal[8] - .105))
-                    for x, y in XY)
+        error = max(map(abs, height_errors(z, normal[2::3], XY)))
         contact &= self.pads.issubset(set(d.contact.geom.flat))
         ok = contact and not limited and c['min_load'] > 0 and peak <= .8 and error <= .15
         return dict(ok=bool(ok), error=float(error), peak=float(peak), path=float(path))

@@ -16,6 +16,16 @@ The maximum absolute error at the three support coordinates must be at most 0.15
 
 The standard-library audit recalculates the four action vectors, to within 1e-9 mm, and checks archived decisions. Every archived reference trajectory here passed the contact and joint checks. Full replay checks the physical state from the handoff onwards. Discrete decisions must agree, with absolute tolerances of 1e-6 mm for height error and path, and 1e-6 degrees for peak tilt. Full simulation does not regenerate the prior planner or sensor acquisition.
 
+## Height calibration
+
+The plate starts with its centre 105 mm above the reference plane. Its half-thickness is 5 mm. After a level 5 mm lift the centre is at 110 mm and the **underside** is at 105 mm. That is the surface the score uses. At the goal the three signed errors must be zero. A fixed offset in both runs would preserve rotation symmetry and still give the wrong score.
+
+`python -B -m unittest -v test_height` checks flat and tilted fixtures, a half-turn and a deliberately mismatched rotation. With the pinned physics packages it also casts an upward ray through each actual pad location at all 384 archived handoffs. [MuJoCo's ray routine](https://mujoco.readthedocs.io/en/3.4.0/APIreference/APIfunctions.html#mju-raygeom) intersects the plate box alone. Each of the 1,152 distances, less the target height, must match the signed planar calculation within 1e-8 mm. A skipped ray test gives no evidence about the saved poses. This numerical tolerance is separate from the 0.15 mm task tolerance. Both methods share the same simulated pose. The check does not rerun the lift or calibrate a real sensor.
+
+板中心的初始高度为 105 毫米，半厚度为 5 毫米。水平抬高 5 毫米后，板中心应在 110 毫米，评分用的板底应在 105 毫米。三处误差都应为零。两次都用错基准，旋转前后仍可能对得上。
+
+安装指定物理依赖后，运行上面的命令。确认射线项显示 `ok`。测试从真实的仿真支点横纵坐标向上发射射线，只和板的盒状几何体求交。384 个交接姿态、每个 3 个位置，逐一比较两种算法的结果。数值核对容差为 1e-8 毫米，任务合格线仍为 0.15 毫米。两种算法使用同一个仿真姿态。跳过射线项时只完成了数学检查，不能据此声称复核了全部姿态。此检查不涉及实物标定。
+
 ## Policies
 
 The four policies use tilt to compare local estimates projected to the plate centre. They can isolate one inconsistent support. Body trusts the resulting local heights. Fuse trusts the guide for the common component on large disagreement. Relative separates levelling from translation, and changes the common height only on concordant evidence during a conflict. Symmetric uses a midpoint during conflict when there is evidence of common drive motion. The time history test does not identify which port failed.

@@ -6,6 +6,12 @@
 
 Issues are public. Only post observations and analysis. Please omit credentials, personal details and machine paths. We do not accept executable submissions in this preview. See [use and provenance](NOTICE.md).
 
+## Test one bit
+
+Try [one load pair](POSITION.md) on paper, or run `python3 -B -S position.py` for a count check. For a physical replay, use the simulation dependencies and `python -B position.py --spot`. Try `python -B try_move.py 0.1125 0.07875 0.07875 --all` to check the same command on every pair. For the open question you may report a different single, bounded command as three numbers in mm, with both simulated errors, peak tilt, pass flags, bias, checkpoint, step size and commit. Please disclose if you picked it after inspecting results. A successful counterexample is useful even without a general policy. Use the [existing observation form](https://github.com/shian493719730-art/three-supports/issues/new?template=observation.md). Please send no executable files or private paths.
+
+[中文题目](POSITION.md#中文解读)可以先手算。若找到同一个动作能让左右都过关，请附三轴指令、两边的高度误差、倾角峰值、判定、偏差条件、状态编号、积分步长及提交号。请说明是否看过结果后才挑选动作。公开反馈只需文字和数字。
+
 ## Test a motion rule
 
 Open `memory.html` from the unzipped download. Try changing **one** setting and look at a lost case. Try to predict what will change before switching from a one-sample to a two-sample pulse. [Describe a rule or mismatch](https://github.com/shian493719730-art/three-supports/issues/new?template=memory.md) with the condition, rule, pulse, step size and example ID. A proposal can use the [available observations](PROTOCOL.md), including tilt. The fault, case name and outcomes are hidden from a controller.

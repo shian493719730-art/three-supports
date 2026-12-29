@@ -2,11 +2,13 @@
 
 [中文答题](README.zh-CN.md) · [Reproduce the experiment](CONTRIBUTING.md) · [Protocol](PROTOCOL.md) · [Use and provenance](NOTICE.md)
 
-**Research preview 0.1.5** · Synthetic observations · Offline MuJoCo replay
+**Research preview 0.1.6** · Synthetic observations · Offline MuJoCo replay
 
 ## When should a robot trust a change in its own body?
 
-**[New experiment · How much is one bit worth?](POSITION.md)** A fixture will press on the left or the right. With four moves, 88 pairs required different choices. Two extra moves reduced that to 28 in the no-new-wear group. [Try to break the bound by adding a move](CONTRIBUTING.md#test-one-bit).
+**[Can a better score cost a previous success?](PRESERVE.md)** One move passes two of three possible loads but loses the case our baseline could handle. A fifth move keeps that success. [Can you keep the left-hand pass and add a second?](PRESERVE.md#try-another-move).
+
+**[How much is one bit worth?](POSITION.md)** A fixture will press on the left or the right. With four moves, 88 pairs required different choices. Two extra moves reduced that to 28 in the no-new-wear group. [Try to break the bound by adding a move](CONTRIBUTING.md#test-one-bit).
 
 Three springs support a plate. A motion sensor jumps for 5 ms. It could be a bad reading. It could also be the only useful trace of a spring giving way. The robot has one move left.
 
